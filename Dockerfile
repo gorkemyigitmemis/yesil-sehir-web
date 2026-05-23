@@ -1,5 +1,5 @@
-# 1. ADIM: Projeyi derlemek için Maven ve Java 17 kullanıyoruz
-FROM maven:3.8.5-openjdk-17 AS build
+# 1. ADIM: Projeyi derlemek için Temurin tabanlı Maven imajı kullanıyoruz
+FROM maven:3.8.6-eclipse-temurin-17 AS build
 WORKDIR /app
 
 # Maven konfigürasyonunu ve kaynak kodları kopyalıyoruz
@@ -9,8 +9,8 @@ COPY src ./src
 # Projeyi paketliyoruz (Testleri atlayarak hızlı derleme yapıyoruz)
 RUN mvn clean package -DskipTests
 
-# 2. ADIM: Sadece derlenmiş jar dosyasını çalıştırmak için hafif bir JDK imajı kullanıyoruz
-FROM openjdk:17-jdk-slim
+# 2. ADIM: Çalıştırmak için hafif ve güncel Eclipse Temurin JRE imajı kullanıyoruz
+FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
 
 # İlk adımdan derlenen jar dosyasını kopyalıyoruz
